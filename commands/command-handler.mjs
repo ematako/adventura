@@ -5,9 +5,10 @@ const obj = {
 };
 
 export  function Command(text) {
-    let array = text.split(" ");
-    console.log(array);
-
-    let commandText = array[0];
-    let cmd = commands[commandText]
+    let array = text.split(' ');
+    if (!array || arr.length === 0 ) {
+        return;
+    }
+    const cmdName = array.shift();
+    commands[cmdName]?.(array);
 }
