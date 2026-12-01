@@ -11,8 +11,15 @@
 import { startConsole, print, clear, onInput } from "./lib/console/console.mjs";
 import { handleCommand } from './commands/command-handler.mjs';
 
+const maxHeroHealth = 100;
+const Hero = {
+    maxHealth: maxHeroHealth,
+    health: maxHeroHealth
+};
+
 // Draw the console into the element with id="console" (look in index.html).
 startConsole("#console");
+document.querySelector("#health").textContent = Hero.health+"/"+Hero.maxHealth
 
 
 // ------------------------------------------------------------
@@ -24,3 +31,4 @@ startConsole("#console");
 
 // Tell the console to call handleCommand() when the player presses Enter.
 onInput(handleCommand);
+
