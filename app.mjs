@@ -9,7 +9,7 @@
 // ------------------------------------------------------------
 
 import { startConsole, print, clear, onInput } from "./lib/console/console.mjs";
-import { Command } from './commands/command-handler.mjs';
+import { handleCommand } from './commands/command-handler.mjs';
 
 // Draw the console into the element with id="console" (look in index.html).
 startConsole("#console");
@@ -20,9 +20,7 @@ startConsole("#console");
 // "text" is what the player typed.
 // ------------------------------------------------------------
 
-function handleCommand(text) {
-    Command(text);
-}
+
 
 // Tell the console to call handleCommand() when the player presses Enter.
 onInput(handleCommand);
