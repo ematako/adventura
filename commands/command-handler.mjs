@@ -1,13 +1,15 @@
 import {handleHelloCommand} from "./hello-command.mjs";
 import {handleStartCommand} from "./start-command.mjs";
+import {handleHelpCommand} from "./help-command.mjs";
 
-const commands = Object.freeze({
+export const commands = Object.freeze({
     "hello": handleHelloCommand,
-    "start": handleStartCommand
+    "start": handleStartCommand,
+    "help": handleHelpCommand
 });
 
 export function handleCommand(text) {
-    let array = text.split('&');
+    let array = text.split(' ');
     if (!array || array.length === 0 ) {
         return;
     }

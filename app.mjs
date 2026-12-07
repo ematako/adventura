@@ -10,16 +10,11 @@
 
 import { startConsole, print, clear, onInput } from "./lib/console/console.mjs";
 import { handleCommand } from './commands/command-handler.mjs';
-
-const maxHeroHealth = 100;
-const Hero = {
-    maxHealth: maxHeroHealth,
-    health: maxHeroHealth
-};
+import { Hero } from "./enviroment/hero/hero.mjs";
+import { rooms } from "./enviroment/world.mjs";
 
 // Draw the console into the element with id="console" (look in index.html).
 startConsole("#console");
-document.querySelector("#health").textContent = Hero.health+"/"+Hero.maxHealth
 
 
 // ------------------------------------------------------------
