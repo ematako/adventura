@@ -1,11 +1,13 @@
 import {handleHelloCommand} from "./hello-command.mjs";
 import {handleStartCommand} from "./start-command.mjs";
 import {handleHelpCommand} from "./help-command.mjs";
+import {handleGotoCommand} from "./goto-command.js";
 
 export const commands = Object.freeze({
     "hello": handleHelloCommand,
     "start": handleStartCommand,
-    "help": handleHelpCommand
+    "help": handleHelpCommand,
+    "goto": handleGotoCommand
 });
 
 export function handleCommand(text) {
