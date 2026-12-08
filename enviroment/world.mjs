@@ -7,7 +7,7 @@ export const PlacesEnum = Object.freeze({
     Tower: 'tower'
 });
 
-export const rooms = Object.freeze({
+export const roomsPath = Object.freeze({
     [PlacesEnum.Gate]: "./assets/rooms/gate.svg",
     [PlacesEnum.Hall]: "./assets/rooms/hall.svg",
     [PlacesEnum.Tower]: "./assets/rooms/tower.svg"
@@ -15,11 +15,13 @@ export const rooms = Object.freeze({
 
 export function updateMap() {
     const mapContainer = document.querySelector('#room-map');
-    const imagePath = rooms[Hero.location];
+    const imagePath = roomsPath[Hero.location];
 
-    if (imagePath) {
+    if (imagePath === undefined) {
+        mapContainer.innerHTML = `<img style="display: none">`
+}
+    else {
         mapContainer.innerHTML = `<img src="${imagePath}" alt="${Hero.location}">`;
     }
-    if (imagePath === "none")
-        mapContainer.innerHTML = `<img style=display: none">`
 }
+

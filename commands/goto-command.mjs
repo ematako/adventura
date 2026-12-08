@@ -1,4 +1,4 @@
-import {updateMap, rooms} from "../enviroment/world.mjs";
+import {updateMap, roomsPath} from "../enviroment/world.mjs";
 import {print} from "../lib/console/console.mjs";
 import {Hero} from "../enviroment/hero/hero.mjs";
 
@@ -10,11 +10,11 @@ export function handleGotoCommand(args) {
         print("už tu jseš");
         return;
     }
-    if (rooms[roomName]) {
+    if (roomsPath[roomName]) {
         Hero.location = roomName;
         updateMap();
         print(`Přešel si do ${roomName}.`);
     } else {
-        print(`Místnost: "${room}" neexistuje. (${Object.keys(rooms).join(", ")})`);
+        print(`Místnost: "${room}" neexistuje. (${Object.keys(roomsPath).join(", ")})`);
     }
 }

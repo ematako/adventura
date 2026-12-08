@@ -5,7 +5,8 @@ import {print} from "../lib/console/console.mjs";
 
 export function handleExitCommand() {
     changeGameState()
-    Hero.location = "none";
+    Hero.location = undefined;
+    document.querySelector("#health").textContent = "zátim nic";
     updateMap();
     print("Hra skončila.");
 }

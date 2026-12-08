@@ -3,8 +3,12 @@ export const Hero = {
     maxHealth: maxHeroHealth,
     health: maxHeroHealth,
     location: 'gate',
-    money: 0
+    money: 0,
+    inventory: []
 };
 
-document.querySelector("#health").textContent = Hero.health+"/"+Hero.maxHealth
+export function refreshHeroHP() {
+    document.querySelector("#health").textContent = Hero.health+"/"+Hero.maxHealth;
+}
+
 

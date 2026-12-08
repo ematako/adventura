@@ -1,10 +1,11 @@
 import {clear, print} from "../lib/console/console.mjs";
 import {updateMap} from "../enviroment/world.mjs";
+import {Hero, refreshHeroHP} from "../enviroment/hero/hero.mjs";
 
 export let gameStarted = false;
 
 export function changeGameState() {
-    gameStarted = false;
+    gameStarted = !gameStarted;
 }
 
 export function handleStartCommand() {
@@ -13,7 +14,9 @@ export function handleStartCommand() {
         return;
     }
     clear();
+    Hero.location = "gate";
     updateMap();
+    refreshHeroHP();
     gameStarted = true;
     print('Vítej,');
     print('Jmenuješ se pan Klimeš, jseš průměrný farmář.');
