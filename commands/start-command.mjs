@@ -1,7 +1,12 @@
 import {clear, print} from "../lib/console/console.mjs";
 import {updateMap} from "../enviroment/world.mjs";
 
-let gameStarted = false;
+export let gameStarted = false;
+
+export function changeGameState() {
+    gameStarted = false;
+}
+
 export function handleStartCommand() {
     if (gameStarted) {
         print("Hra už běží");
@@ -11,7 +16,8 @@ export function handleStartCommand() {
     updateMap();
     gameStarted = true;
     print('Vítej,');
-    print('Jmenuješ se pan Klimeš, jseš průměrný farmář.')
-    print('Nacházíš se před zámkem (viz mapa).')
-    print('(Napiš help na zobrazení všech komandů)')
+    print('Jmenuješ se pan Klimeš, jseš průměrný farmář.');
+    print('Nacházíš se před zámkem (viz mapa).');
+    print('(Napiš help na zobrazení všech komandů)');
 }
+

@@ -7,8 +7,8 @@ export function handleGotoCommand(args) {
     const roomName = room.trim().toLowerCase();
     //print(roomName) debug
     if (roomName === Hero.location) {
-        print("už tu jseš")
-        return
+        print("už tu jseš");
+        return;
     }
     if (rooms[roomName]) {
         Hero.location = roomName;

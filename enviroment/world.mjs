@@ -20,4 +20,6 @@ export function updateMap() {
     if (imagePath) {
         mapContainer.innerHTML = `<img src="${imagePath}" alt="${Hero.location}">`;
     }
+    if (imagePath === "none")
+        mapContainer.innerHTML = `<img style=display: none">`
 }
