@@ -2,17 +2,13 @@ import { print } from "../lib/console/console.mjs";
 import { Hero } from "./hero/hero.mjs";
 import { updateMap } from "./world.mjs";
 import {changeGameState} from "../commands/start-command.mjs";
+import {endGame} from "../commands/exit-command.mjs";
 
-export const WIN_MONEY_GOAL = 100;
+export const WIN_MONEY_GOAL = 1000;
 
 function resetToStoppedSession(label, message) {
     changeGameState();
-    Hero.location = undefined;
-    const healthEl = document.querySelector("#health");
-    if (healthEl) {
-        healthEl.textContent = "zátim nic";
-    }
-    updateMap();
+    endGame();
     print(`${label}: ${message}`);
     print("Hra skončila. Napiš start pro novou hru.");
 }

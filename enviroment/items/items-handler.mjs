@@ -3,6 +3,7 @@ import { Hero } from "../hero/hero.mjs";
 import { refreshInventory } from "../hero/inventory.mjs";
 import { PlacesEnum, worldState } from "../world.mjs";
 import {checkGameOutcome} from "../game-outcome.js";
+import {refreshHeroMoney} from "../hero/money.mjs";
 
 function itemLocationCheck(itemName) {
     const currentRoomItems = worldState.roomItems[Hero.location] ?? [];
@@ -38,30 +39,7 @@ export function handleUseItemCommand(args) {
 
     const target = args[0].trim().toLowerCase();
 
-    if (target === "key" || target === "chest") {
-        if (Hero.location !== PlacesEnum.Tower) {
-            print("Truhla je nahoře ve věži (tower).");
-            return;
-        }
-
-        if (worldState.chestOpened) {
-            print("Truhla ve věži už je otevřená a prázdná.");
-            return;
-        }
-
-        const keyIndex = Hero.inventory.indexOf("key");
-        if (keyIndex === -1) {
-            print("Truhla je zamčená. Potřebuješ klíč (key), který je v hale (hall).");
-            return;
-        }
-
-        Hero.inventory.splice(keyIndex, 1);
-        worldState.chestOpened = true;
-        Hero.money += worldState.chestRewardMoney;
-        refreshInventory();
-
-        print(`Odemkl jsi truhlu klíčem a získal +${worldState.chestRewardMoney} peněz! Celkem máš: ${Hero.money}.`);
-        checkGameOutcome();
+    if(useKeyCheck(target)) {
         return;
     }
 
@@ -87,5 +65,35 @@ export function handleDropCommand(args) {
     worldState.roomItems[Hero.location].push(itemName);
     refreshInventory();
     print(`Odložil jsi: ${itemName}.`);
+}
+
+function useKeyCheck(key) {
+    if (key === "key" || key === "chest") {
+        if (Hero.location !== PlacesEnum.Tower) {
+            print("Truhla je nahoře ve věži (tower).");
+            return;
+        }
+
+        if (worldState.chestOpened) {
+            print("Truhla ve věži už je otevřená a prázdná.");
+            return;
+        }
+
+        const keyIndex = Hero.inventory.indexOf("key");
+        if (keyIndex === -1) {
+            print("Truhla je zamčená. Potřebuješ klíč (key), který je v hale (hall).");
+            return;
+        }
+
+        Hero.inventory.splice(keyIndex, 1);
+        worldState.chestOpened = true;
+        Hero.money += worldState.chestRewardMoney;
+        refreshInventory();
+        refreshHeroMoney();
+
+        print(`Odemkl jsi truhlu klíčem a získal +${worldState.chestRewardMoney} peněz! Celkem máš: ${Hero.money}.`);
+        checkGameOutcome();
+        return true;
+    }
 }
 

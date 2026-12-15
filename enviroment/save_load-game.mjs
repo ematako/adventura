@@ -3,6 +3,7 @@ import { Hero, refreshHeroHP } from "./hero/hero.mjs";
 import { refreshInventory } from "./hero/inventory.mjs";
 import { PlacesEnum, worldState, updateMap } from "./world.mjs";
 import {changeGameState, gameStarted} from "../commands/start-command.mjs";
+import {refreshHeroMoney} from "./hero/money.mjs";
 
 function buildSaveObject() {
     return {
@@ -43,7 +44,7 @@ function applySaveObject(data) {
     if (!gameStarted) {
         changeGameState()
     }
-
+    refreshHeroMoney();
     refreshHeroHP();
     refreshInventory();
     updateMap();

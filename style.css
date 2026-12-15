@@ -146,3 +146,14 @@ body {
 .stage-inventory li.placeholder::before {
     content: none;
 }
+
+.stage-money p::after {
+    content: +" $";
+    color: var(--color-money);
+}
+
+.stage-money {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--color-money);
+}
