@@ -13,6 +13,16 @@ export const roomsPath = Object.freeze({
     [PlacesEnum.Tower]: "./assets/rooms/tower.svg"
 });
 
+export const worldState = {
+    roomItems: {
+        gate: [],
+        hall: ["key"],
+        tower: ["crown"]
+    },
+    chestOpened: false,
+    chestRewardMoney: 100
+};
+
 export function updateMap() {
     const mapContainer = document.querySelector('#room-map');
     const imagePath = roomsPath[Hero.location];
@@ -23,5 +33,14 @@ export function updateMap() {
     else {
         mapContainer.innerHTML = `<img src="${imagePath}" alt="${Hero.location}">`;
     }
+}
+
+export function resetWorld() {
+    worldState.roomItems = {
+        gate: [],
+        hall: ["key"],
+        tower: ["crown"]
+    };
+    worldState.chestOpened = false;
 }
 

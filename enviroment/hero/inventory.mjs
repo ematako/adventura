@@ -1,8 +1,15 @@
 import {Hero} from "./hero.mjs";
 
 export function refreshInventory() {
-    const invItemCount = Hero.inventory.length
-    for (const itemName of invItemCount ) {
-        document.querySelector("#inventory").innerHTML(``); //pokazde pridat novou polozku <li id=itemName>itemName</li>
+    const inventoryList = document.querySelector("#inventory");
+    if (!inventoryList) return;
+
+    if (!Array.isArray(Hero.inventory) || Hero.inventory.length === 0) {
+        inventoryList.innerHTML = `<li class="placeholder">Nothing yet</li>`;
+        return;
     }
+
+    inventoryList.innerHTML = Hero.inventory
+        .map(itemName => `<li data-item="${itemName}">${itemName}</li>`)
+        .join("");
 }

@@ -3,6 +3,8 @@ import {handleStartCommand} from "./start-command.mjs";
 import {handleHelpCommand} from "./help-command.mjs";
 import {handleGotoCommand} from "./goto-command.mjs";
 import {handleExitCommand} from "./exit-command.mjs";
+import {handleHealCommand} from "./heal-command.mjs";
+import {handlePickupCommand, handleUseItemCommand, handleDropCommand} from "../enviroment/items/items-handler.mjs";
 
 import {gameStarted} from "./start-command.mjs";
 import {print} from "../lib/console/console.mjs";
@@ -12,7 +14,11 @@ export const commands = Object.freeze({
     "start": handleStartCommand,
     "help": handleHelpCommand,
     "goto": handleGotoCommand,
-    "exit": handleExitCommand
+    "exit": handleExitCommand,
+    "heal": handleHealCommand,
+    "pickup": handlePickupCommand,
+    "drop": handleDropCommand,
+    "use": handleUseItemCommand,
 });
 
 export function handleCommand(text) {
